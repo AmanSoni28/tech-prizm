@@ -1,0 +1,738 @@
+// .section {
+//   padding-bottom: 100px;
+//   margin-top: -100px;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+// }
+
+// .title {
+//   font-family: var(--font-audiowide);
+//   font-size: 40px;
+//   letter-spacing: 0.2em;
+//   margin-bottom: 80px;
+//   background: linear-gradient(to bottom, #ffffff, rgba(173, 173, 173, 0.57));
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   padding-bottom: 5%;
+// }
+
+// /* ---------- BASE ---------- */
+
+// .track {
+//   position: relative;
+//   width: 95%;
+//   max-width: 1300px;
+//   // height: 2px;
+// }
+
+// /* ---------- SPLIT LINES (MAIN MAGIC) ---------- */
+
+// .split {
+//   position: absolute;
+//   top: -60px;
+//   height: 120px;
+//   width: 3px;
+//   background: linear-gradient(
+//     to bottom,
+//     transparent,
+//     #2a8fff,
+//     #8ed6ff,
+//     #2a8fff,
+//     transparent
+//   );
+//   transform-origin: center;
+//   opacity: 0;
+//   border-radius: 2px;
+// }
+
+// /* LEFT PART */
+// .leftMove {
+//   left: 50%;
+//   transform: translateX(-50%) scaleY(0);
+// }
+
+// .active .leftMove {
+//   animation:
+//     growLine 0.5s ease 0.4s forwards,
+//     moveLeft 1s cubic-bezier(0.34, 1.2, 0.64, 1) 0.8s forwards;
+// }
+
+// /* RIGHT PART */
+// .rightMove {
+//   left: 50%;
+//   transform: translateX(-50%) scaleY(0);
+// }
+
+// .active .rightMove {
+//   animation:
+//     growLine 0.5s ease 0.4s forwards,
+//     moveRight 1s cubic-bezier(0.34, 1.2, 0.64, 1) 0.8s forwards;
+// }
+
+// /* ---------- FINAL SIDE LINES ---------- */
+
+// .side {
+//   position: absolute;
+//   top: -70px;
+//   height: 140px;
+//   width: 3px;
+//   background: linear-gradient(
+//     to bottom,
+//     transparent,
+//     #2a8fff,
+//     #8ed6ff,
+//     #2a8fff,
+//     transparent
+//   );
+//   transform: scaleY(0);
+//   transform-origin: center;
+//   border-radius: 2px;
+// }
+
+// .left {
+//   left: 0;
+// }
+
+// .right {
+//   right: 0;
+// }
+
+// .active .side {
+//   animation: sideGrow 0.5s ease 1.7s forwards;
+// }
+
+// /* Add stretch effect to side lines */
+// .active .left {
+//   animation: sideGrowLeft 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 1.7s forwards;
+// }
+
+// .active .right {
+//   animation: sideGrowRight 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 1.7s forwards;
+// }
+
+// /* ---------- SHINE ---------- */
+
+// .line {
+//   position: absolute;
+//   inset: 0;
+//   opacity: 0;
+//   overflow: hidden;
+// }
+
+// .active .line::after {
+//   content: "";
+//   position: absolute;
+//   top: 0;
+//   left: -20%;
+//   width: 20%;
+//   height: 100%;
+//   background: linear-gradient(
+//     90deg,
+//     transparent,
+//     rgba(255,255,255,0.9),
+//     transparent
+//   );
+//   animation: shine 0.8s ease 1.8s forwards;
+// }
+
+// /* ---------- LOGOS ---------- */
+
+// .logos {
+//   position: absolute;
+//   top: 50%;
+//   width: 80%;
+//   left: 10%;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   transform: translateY(-50%);
+// }
+
+// .logo {
+//   opacity: 0;
+//   transform: translateY(20px);
+//   /* preserve original size — no forced width/height */
+//   max-width: none;
+//   width: auto;
+//   height: auto;
+//   /* ensure consistent vertical alignment */
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+// }
+
+// /* ensure all logo containers have same alignment reference */
+// .logo img,
+// .logo svg {
+//   max-width: 100%;
+//   height: auto;
+//   display: block;
+// }
+
+// /* optional: if logos have different heights, keep them centered relative to each other */
+// .logo {
+//   align-self: center;
+// }
+
+// /* center → side */
+// .active .l1,
+// .active .l2 {
+//   animation: show 0.5s ease 2s forwards;
+// }
+
+// .active .l0,
+// .active .l3 {
+//   animation: show 0.5s ease 2.3s forwards;
+// }
+
+// /* ---------- ANIMATIONS ---------- */
+
+// @keyframes growLine {
+//   from {
+//     transform: translateX(-50%) scaleY(0);
+//     opacity: 0;
+//   }
+//   to {
+//     transform: translateX(-50%) scaleY(1);
+//     opacity: 1;
+//   }
+// }
+
+// /* 🔥 LEFT MOVE with stretch feel */
+// @keyframes moveLeft {
+//   0% {
+//     left: 50%;
+//     transform: translateX(-50%);
+//     height: 120px;
+//     top: -60px;
+//   }
+//   60% {
+//     left: 0%;
+//     transform: translateX(0);
+//     height: 140px;
+//     top: -70px;
+//   }
+//   100% {
+//     left: 0%;
+//     transform: translateX(0);
+//     height: 140px;
+//     top: -70px;
+//   }
+// }
+
+// /* 🔥 RIGHT MOVE with stretch feel */
+// @keyframes moveRight {
+//   0% {
+//     left: 50%;
+//     transform: translateX(-50%);
+//     height: 120px;
+//     top: -60px;
+//   }
+//   60% {
+//     left: 100%;
+//     transform: translateX(-100%);
+//     height: 140px;
+//     top: -70px;
+//   }
+//   100% {
+//     left: 100%;
+//     transform: translateX(-100%);
+//     height: 140px;
+//     top: -70px;
+//   }
+// }
+
+// @keyframes sideGrowLeft {
+//   from {
+//     transform: scaleY(0);
+//     transform-origin: right center;
+//   }
+//   to {
+//     transform: scaleY(1);
+//     transform-origin: right center;
+//   }
+// }
+
+// @keyframes sideGrowRight {
+//   from {
+//     transform: scaleY(0);
+//     transform-origin: left center;
+//   }
+//   to {
+//     transform: scaleY(1);
+//     transform-origin: left center;
+//   }
+// }
+
+// @keyframes shine {
+//   from {
+//     left: -20%;
+//   }
+//   to {
+//     left: 120%;
+//   }
+// }
+
+// @keyframes show {
+//   to {
+//     opacity: 1;
+//     transform: translateY(0);
+//   }
+// }
+
+// /* prevent any unwanted horizontal overflow caused by animations */
+// .track,
+// .section {
+//   overflow-x: clip;
+//   overflow-y: visible;
+// }
+
+// /* ensure logos keep natural dimensions and consistent baseline alignment */
+// .logo img,
+// .logo svg {
+//   vertical-align: middle;
+// }
+
+// /* extra alignment guard: all logo items share same flex alignment */
+// .logos {
+//   align-items: center;
+// }
+// /* ---------- BLUE LIGHT GLOW ON SIDE LINES (wider) ---------- */
+
+// .side.left,
+// .side.right {
+//   box-shadow:
+//     0 0 10px 4px rgba(46, 143, 255, 0.8),
+//     0 0 40px 16px rgba(46, 143, 255, 0.5),
+//     0 0 90px 35px rgba(46, 143, 255, 0.25),
+//     0 0 160px 60px rgba(46, 143, 255, 0.1);
+// }
+
+// .side::after {
+//   content: "";
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   width: 180px;        /* was 120px */
+//   height: 180px;       /* was 120px */
+//   border-radius: 50%;
+//   background: radial-gradient(
+//     circle,
+//     rgba(46, 143, 255, 0.45) 0%,
+//     rgba(46, 143, 255, 0.2) 30%,
+//     rgba(46, 143, 255, 0.08) 60%,
+//     transparent 75%
+//   );
+//   pointer-events: none;
+// }
+
+// .active .side::after {
+//   animation: bloomIn 0.6s ease 1.7s both;
+// }
+
+// @keyframes bloomIn {
+//   from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+//   to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+// }
+
+
+
+
+
+
+.section {
+  padding-bottom: 100px;
+  margin-top: -100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    padding-bottom: 70px;
+    margin-top: -60px;
+  }
+
+  @media (max-width: 480px) {
+    padding-bottom: 50px;
+    margin-top: -40px;
+  }
+}
+
+.title {
+  font-family: var(--font-audiowide);
+  font-size: 40px;
+  letter-spacing: 0.2em;
+  margin-bottom: 80px;
+  background: linear-gradient(to bottom, #ffffff, rgba(173, 173, 173, 0.57));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 5%;
+  text-align: center;
+
+  @media (max-width: 900px) {
+    font-size: 28px;
+    letter-spacing: 0.14em;
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 600px) {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    margin-bottom: 50px;
+    padding-bottom: 3%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    margin-bottom: 40px;
+  }
+}
+
+/* ---------- BASE ---------- */
+
+.track {
+  position: relative;
+  width: 95%;
+  max-width: 1300px;
+  /* Give track explicit height so absolute children + top:50% work correctly */
+  height: 140px;
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    height: 100px;
+    width: 92%;
+  }
+}
+
+/* ---------- SPLIT LINES ---------- */
+
+.split {
+  position: absolute;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%) scaleY(0);
+  height: 120px;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #2a8fff,
+    #8ed6ff,
+    #2a8fff,
+    transparent
+  );
+  transform-origin: center;
+  opacity: 0;
+  border-radius: 2px;
+
+  @media (max-width: 600px) {
+    width: 2px;
+    height: 90px;
+  }
+}
+
+/* LEFT PART */
+.leftMove {
+  left: 50%;
+}
+
+.active .leftMove {
+  animation:
+    growLine 0.5s ease 0.4s forwards,
+    moveLeft 1s cubic-bezier(0.34, 1.2, 0.64, 1) 0.8s forwards;
+}
+
+/* RIGHT PART */
+.rightMove {
+  left: 50%;
+}
+
+.active .rightMove {
+  animation:
+    growLine 0.5s ease 0.4s forwards,
+    moveRight 1s cubic-bezier(0.34, 1.2, 0.64, 1) 0.8s forwards;
+}
+
+/* ---------- FINAL SIDE LINES ---------- */
+
+.side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  height: 140px;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #2a8fff,
+    #8ed6ff,
+    #2a8fff,
+    transparent
+  );
+  transform-origin: center;
+  border-radius: 2px;
+
+  @media (max-width: 600px) {
+    width: 2px;
+    height: 100px;
+  }
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+.active .left {
+  animation: sideGrowLeft 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 1.7s forwards;
+}
+
+.active .right {
+  animation: sideGrowRight 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 1.7s forwards;
+}
+
+/* ---------- SHINE ---------- */
+
+.line {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.active .line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+  animation: shine 0.8s ease 1.8s forwards;
+}
+
+/* ---------- LOGOS ---------- */
+
+/* Logos sit in normal flow — track is flex, so they center automatically */
+.logos {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 900px) {
+    width: 88%;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    width: 96%;
+    gap: 6px;
+  }
+}
+
+.logo {
+  opacity: 0;
+  transform: translateY(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+
+  @media (max-width: 900px) {
+    img, svg {
+      width: 100px !important;
+      height: auto !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    img, svg {
+      width: 64px !important;
+      height: auto !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    img, svg {
+      width: 50px !important;
+      height: auto !important;
+    }
+  }
+}
+
+.logo img,
+.logo svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+
+.active .l1,
+.active .l2 {
+  animation: show 0.5s ease 2s forwards;
+}
+
+.active .l0,
+.active .l3 {
+  animation: show 0.5s ease 2.3s forwards;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes growLine {
+  from {
+    transform: translateX(-50%) translateY(-50%) scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(-50%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes moveLeft {
+  0% {
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    height: 120px;
+  }
+  60% {
+    left: 0%;
+    transform: translateX(0) translateY(-50%);
+    height: 140px;
+  }
+  100% {
+    left: 0%;
+    transform: translateX(0) translateY(-50%);
+    height: 140px;
+  }
+}
+
+@keyframes moveRight {
+  0% {
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    height: 120px;
+  }
+  60% {
+    left: 100%;
+    transform: translateX(-100%) translateY(-50%);
+    height: 140px;
+  }
+  100% {
+    left: 100%;
+    transform: translateX(-100%) translateY(-50%);
+    height: 140px;
+  }
+}
+
+@keyframes sideGrowLeft {
+  from {
+    transform: translateY(-50%) scaleY(0);
+    transform-origin: center center;
+  }
+  to {
+    transform: translateY(-50%) scaleY(1);
+    transform-origin: center center;
+  }
+}
+
+@keyframes sideGrowRight {
+  from {
+    transform: translateY(-50%) scaleY(0);
+    transform-origin: center center;
+  }
+  to {
+    transform: translateY(-50%) scaleY(1);
+    transform-origin: center center;
+  }
+}
+
+@keyframes shine {
+  from { left: -20%; }
+  to   { left: 120%; }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* prevent horizontal overflow */
+.track,
+.section {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* ---------- BLUE LIGHT GLOW ON SIDE LINES ---------- */
+
+.side.left,
+.side.right {
+  box-shadow:
+    0 0 10px 4px rgba(46, 143, 255, 0.8),
+    0 0 40px 16px rgba(46, 143, 255, 0.5),
+    0 0 90px 35px rgba(46, 143, 255, 0.25),
+    0 0 160px 60px rgba(46, 143, 255, 0.1);
+}
+
+.side::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(46, 143, 255, 0.45) 0%,
+    rgba(46, 143, 255, 0.2) 30%,
+    rgba(46, 143, 255, 0.08) 60%,
+    transparent 75%
+  );
+  pointer-events: none;
+
+  @media (max-width: 600px) {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+.active .side::after {
+  animation: bloomIn 0.6s ease 1.7s both;
+}
+
+@keyframes bloomIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

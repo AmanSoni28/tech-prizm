@@ -1,0 +1,208 @@
+// ============================================================
+// main.scss — Global Entry Point
+// @use once in app/layout.tsx
+// ============================================================
+
+@use "./abstracts/reset";
+@use "./abstracts/fonts";
+
+// ─────────────────────────────────────────────────────────────
+// CSS CUSTOM PROPERTIES
+// ─────────────────────────────────────────────────────────────
+:root {
+
+  // ── Brand Colors ────────────────────────────────────────────
+  --white:              #ffffff;
+  --black:              #000000;
+  --accent:             #f0bb77;
+  --accent-hover:       hsl(from var(--accent) h s calc(l + 8));
+  --accent-active:      hsl(from var(--accent) h s calc(l - 10));
+  --accent-light:       hsl(from var(--accent) h s calc(l + 25));
+  --accent-dark:        hsl(from var(--accent) h s calc(l - 25));
+
+  // ── Text ────────────────────────────────────────────────────
+  --text:               var(--white);
+  --text-muted:         #666666;
+  --text-on-accent:     var(--black);
+
+  // ── UI ──────────────────────────────────────────────────────
+  --grey:               #444444;
+  --light-grey:         #f4f4f4;
+  --grey-outline:       #d2d8dd;
+  --disabled:           #9e9e9e;
+  --overlay:            hsla(0, 0%, 0%, 0.75);
+
+  // ── Status ──────────────────────────────────────────────────
+  --error:              #dc0000;
+  --error-hover:        hsl(from var(--error) h s calc(l + 10));
+  --error-active:       hsl(from var(--error) h s calc(l - 10));
+  --success:            #2e7d32;
+
+  // ── Fonts ────────────────────────────────────────────────────
+  // Variables below are injected by next/font in layout.tsx
+  // --font-audiowide   ← PRIMARY  (nav, headings, UI labels)
+  // --font-poppins     ← body copy, descriptions
+  // --font-montserrat
+  // --font-oswald
+  // --font-allerta
+  // --font-ephesis
+  // "Broken Horizon"   ← registered in _fonts.scss
+
+  // ── Type Scale ──────────────────────────────────────────────
+  // clamp(MIN @ 320px, fluid, MAX @ desktop)
+  --fs-2xs:    0.3125rem;                                    //  5px  — badges
+  --fs-xs:     0.5rem;                                       //  8px  — fine print
+  --fs-sm:     clamp(0.5625rem, 0.5rem + 0.1vi,  0.625rem); //  9→10px
+  --fs-body:   clamp(0.75rem,   0.65rem + 0.2vi, 0.8125rem);//  12→13px
+  --fs-base:   clamp(0.875rem,  0.75rem + 0.25vi,0.9375rem);//  14→15px
+  --fs-md:     clamp(1rem,      0.85rem + 0.3vi, 1.0625rem);//  16→17px
+  --fs-lg:     clamp(1rem,      0.8rem + 0.5vi,  1.25rem);  //  16→20px
+  --fs-xl:     clamp(1.125rem,  0.85rem + 0.75vi,1.5625rem);//  18→25px
+  --fs-2xl:    clamp(1.25rem,   0.9rem + 0.9vi,  1.75rem);  //  20→28px
+  --fs-3xl:    clamp(1.375rem,  0.95rem + 1vi,   1.875rem); //  22→30px
+  --fs-4xl:    clamp(1.5rem,    0.9rem + 1.4vi,  2.1875rem);//  24→35px
+  --fs-5xl:    clamp(1.75rem,   1rem + 1.75vi,   2.5rem);   //  28→40px
+  --fs-6xl:    clamp(2rem,      1rem + 2.5vi,    3.125rem); //  32→50px
+  --fs-7xl:    clamp(2.25rem,   1rem + 3.25vi,   3.75rem);  //  36→60px
+  --fs-8xl:    clamp(2.5rem,    0.75rem + 4.25vi,4.375rem); //  40→70px
+  --fs-9xl:    clamp(3rem,      1rem + 5.5vi,    5.625rem); //  48→90px
+  --fs-10xl:   clamp(3.5rem,    1rem + 7.5vi,    7.5rem);   //  56→120px
+
+  // ── Spacing ─────────────────────────────────────────────────
+  --space-3xs:  0.125rem;
+  --space-2xs:  0.2rem;
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+  --space-2xl:  3rem;
+  --space-3xl:  4rem;
+  --space-4xl:  5rem;
+  --space-5xl:  6rem;
+  --space-6xl:  8rem;
+  --space-7xl:  10rem;
+  --space-8xl:  12rem;
+  --space-9xl:  16rem;
+  --space-10xl: 20rem;
+
+  // ── Layout ──────────────────────────────────────────────────
+  --max-width:      78rem;
+  --max-width-wide: 90rem;
+
+  // ── Radius ──────────────────────────────────────────────────
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-full: 9999px;
+
+  // ── Transitions ─────────────────────────────────────────────
+  --transition: 300ms ease;
+
+  // ── Native browser accent ───────────────────────────────────
+  accent-color:  var(--accent);
+  caret-color:   var(--accent);
+}
+
+
+// ─────────────────────────────────────────────────────────────
+// BASE
+// ─────────────────────────────────────────────────────────────
+body {
+  font-family:              var(--font-poppins), system-ui, sans-serif;
+  font-size:                var(--fs-base);
+  background-color:         var(--black);
+  color:                    var(--text);
+  font-optical-sizing:      auto;
+  -webkit-font-smoothing:   antialiased;
+  -moz-osx-font-smoothing:  grayscale;
+}
+
+// Headings + UI labels use Audiowide (brand font)
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+}
+
+
+// ─────────────────────────────────────────────────────────────
+// FONT-FAMILY UTILITIES
+// ─────────────────────────────────────────────────────────────
+.font-monserrat { font-family: var(--font-monserrat), system-ui, sans-serif; }
+.font-ponnala   { font-family: var(--font-ponnala),   system-ui, sans-serif; }
+.font-Inter     { font-family: var(--font-Inter),     system-ui, sans-serif; }
+.font-audiowide   { font-family: var(--font-audiowide),   system-ui, sans-serif; }
+.font-poppins     { font-family: var(--font-poppins),     system-ui, sans-serif; }
+.font-montserrat  { font-family: var(--font-montserrat),  system-ui, sans-serif; }
+.font-oswald      { font-family: var(--font-oswald),      system-ui, sans-serif; }
+.font-allerta     { font-family: var(--font-allerta),     system-ui, sans-serif; }
+.font-ephesis     { font-family: var(--font-ephesis),     cursive;               }
+.font-broken-horizon { font-family: "Broken Horizon",     system-ui, sans-serif; }
+
+
+// ─────────────────────────────────────────────────────────────
+// FONT-SIZE UTILITIES
+// ─────────────────────────────────────────────────────────────
+.text-2xs   { font-size: var(--fs-2xs);  }
+.text-xs    { font-size: var(--fs-xs);   }
+.text-sm    { font-size: var(--fs-sm);   }
+.text-body  { font-size: var(--fs-body); }
+.text-base  { font-size: var(--fs-base); }
+.text-md    { font-size: var(--fs-md);   }
+.text-lg    { font-size: var(--fs-lg);   }
+.text-xl    { font-size: var(--fs-xl);   }
+.text-2xl   { font-size: var(--fs-2xl);  }
+.text-3xl   { font-size: var(--fs-3xl);  }
+.text-4xl   { font-size: var(--fs-4xl);  }
+.text-5xl   { font-size: var(--fs-5xl);  }
+.text-6xl   { font-size: var(--fs-6xl);  }
+.text-7xl   { font-size: var(--fs-7xl);  }
+.text-8xl   { font-size: var(--fs-8xl);  }
+.text-9xl   { font-size: var(--fs-9xl);  }
+.text-10xl  { font-size: var(--fs-10xl); }
+
+
+// ─────────────────────────────────────────────────────────────
+// LAYOUT UTILITIES
+// ─────────────────────────────────────────────────────────────
+
+// Standard — 90% width, capped at --max-width
+.container        { width: min(90%, var(--max-width));      margin-inline: auto; }
+.container-slide  { width: min(75%, var(--max-width));      margin-inline: auto; }
+
+// Wide — for full-bleed sections
+.container-wide   { width: min(90%, var(--max-width-wide)); margin-inline: auto; }
+
+// Edge-to-edge — add your own inner padding
+.container-fluid  { width: 100%; padding-inline: 5%; }
+
+
+// ─────────────────────────────────────────────────────────────
+// COLOR UTILITIES
+// ─────────────────────────────────────────────────────────────
+.text-accent  { color:            var(--accent);      }
+.text-muted   { color:            var(--text-muted);  }
+.text-white   { color:            var(--white);       }
+.bg-accent    { background-color: var(--accent);      }
+.bg-white     { background-color: var(--white);       }
+.bg-light     { background-color: var(--light-grey);  }
+
+
+// ─────────────────────────────────────────────────────────────
+// COMMON HELPERS
+// ─────────────────────────────────────────────────────────────
+.error {
+  font-size: var(--fs-base);
+  color:     var(--error);
+}
+
+.visually-hidden {
+  position:   absolute;
+  width:      1px;
+  height:     1px;
+  padding:    0;
+  margin:     -1px;
+  overflow:   hidden;
+  clip:       rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border:     0;
+}

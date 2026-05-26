@@ -1,0 +1,628 @@
+// /* ═══════════════════════════════════════
+//    TOKENS
+// ═══════════════════════════════════════ */
+// $blue: #3b8eff;
+// $dim: rgba(210, 222, 240, 0.55);
+
+// /* ═══════════════════════════════════════
+//    OUTER SECTION
+// ═══════════════════════════════════════ */
+// .outer {
+//   position: relative;
+//   width: 100%;
+//   overflow: hidden;
+// }
+
+// /* ═══════════════════════════════════════
+//    GHOST "WHY US" TEXT
+//    Large, centered, top-anchored, very dark
+// ═══════════════════════════════════════ */
+// .bgText {
+//   position: absolute;
+//   top: 10%;
+//   left: 50%;
+//   transform: translateX(-50%);
+//   font-family: var(--font-oswald);
+//   font-size: clamp(100px, 17vw, 290px);
+//   font-weight: 700;
+//   white-space: nowrap;
+//   pointer-events: none;
+//   user-select: none;
+//   z-index: 0;
+//   line-height: 0.92;
+//   letter-spacing: 0.02em;
+
+//   /* matches screenshot: dark, text-clipped gradient */
+//   background: linear-gradient(
+//     180deg,
+//     rgba(255, 255, 255, 0.18) 0%,
+//     rgba(255, 255, 255, 0.07) 55%,
+//     rgba(255, 255, 255, 0)    100%
+//   );
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+
+//   @media (max-width: 768px) {
+//     font-size: clamp(72px, 22vw, 140px);
+//     top: 0;
+//   }
+
+//   @media (max-width: 480px) {
+//     font-size: clamp(56px, 24vw, 100px);
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    INNER — relative positioning context
+// ═══════════════════════════════════════ */
+// .inner {
+//   position: relative;
+//   z-index: 1;
+//   width: 100%;
+//   min-height: 150vh;
+//   margin: 0 auto;
+
+//   /* Mobile: stacked flex column */
+//   @media (max-width: 768px) {
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     min-height: auto;
+//     padding: 100px 16px 60px;
+//     gap: 0;
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    DIAMOND — centered, tall, hero element
+// ═══════════════════════════════════════ */
+
+// .diamondWrap {
+//   position: absolute;
+//   top: 18%;
+//   left: 50%;
+//   transform: translateX(-50%);
+//   width: clamp(900px, 45vw, 1080px);    /* Desktop: min 720, max 920 */
+//   height: auto;                         /* Auto height or use aspect-ratio */
+//   aspect-ratio: 1 / 1;                  /* Keeps diamond proportional */
+//   pointer-events: none;
+//   z-index: 1;
+
+//   @media (max-width: 1100px) {
+//     width: clamp(420px, 50vw, 700px);
+//   }
+
+//   @media (max-width: 768px) {
+//     position: relative;
+//     top: auto;
+//     left: auto;
+//     transform: none;
+//     width: clamp(340px, 85vw, 560px);
+//     height: auto;
+//     margin: 0 auto 24px;
+//     order: 2;
+//     flex-shrink: 0;
+//   }
+
+//   @media (max-width: 480px) {
+//     width: clamp(280px, 92vw, 420px);
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    CARD — glass panel base
+// ═══════════════════════════════════════ */
+// .card {
+//   position: absolute;
+//   z-index: 2;
+//   max-width: clamp(180px, 24vw, 340px);
+//   padding: 14px 18px 18px;
+
+//   /* Entry animation state */
+//   opacity: 0;
+//   filter: blur(6px);
+//   transform: translateY(16px);
+//   transition:
+//     opacity  0.8s cubic-bezier(0.22, 1, 0.36, 1),
+//     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+//     filter   0.7s ease;
+
+//   @media (max-width: 1100px) {
+//     max-width: clamp(160px, 26vw, 280px);
+//     padding: 12px 14px 16px;
+//   }
+
+//   @media (max-width: 768px) {
+//     position: relative;
+//     top: auto !important;
+//     left: auto !important;
+//     right: auto !important;
+//     bottom: auto !important;
+//     max-width: 100%;
+//     width: 100%;
+//     padding: 14px 18px;
+//     transform: translateY(16px);
+//     margin-bottom: 14px;
+//   }
+// }
+
+// /* Triggered when .visible applied to outer */
+// .visible .card {
+//   opacity: 1;
+//   filter: blur(0);
+//   transform: translateY(0);
+// }
+
+// /* ═══════════════════════════════════════
+//    CARD POSITIONS — matching screenshot
+//    Desktop reference: 1440px wide, 900px tall viewport
+//    01 upper-left  02 lower-left
+//    03 upper-right 04 lower-right
+// ═══════════════════════════════════════ */
+
+// /* Card 01 — upper left */
+// .card01 {
+//   top: 28%;
+//   left: clamp(260px, 5.5vw, 80px);
+
+//   @media (max-width: 1100px) {
+//     top: 26%;
+//     left: clamp(12px, 3vw, 48px);
+//   }
+// }
+
+// /* Card 02 — lower left */
+// .card02 {
+//   top: 56%;
+//   left: clamp(100px, 3.5vw, 56px);
+
+//   @media (max-width: 1100px) {
+//     top: 54%;
+//     left: clamp(8px, 2vw, 32px);
+//   }
+// }
+
+// /* Card 03 — upper right */
+// .card03 {
+//   top: 28%;
+//   right: clamp(150px, 5.5vw, 80px);
+
+//   @media (max-width: 1100px) {
+//     top: 26%;
+//     right: clamp(12px, 3vw, 48px);
+//   }
+// }
+
+// /* Card 04 — lower right */
+// .card04 {
+//   top: 56%;
+//   right: clamp(10px, 3.5vw, 36px);
+
+//   @media (max-width: 1100px) {
+//     top: 54%;
+//     right: clamp(8px, 2vw, 32px);
+//   }
+// }
+
+// /* ── Mobile stack order ── */
+// @media (max-width: 768px) {
+//   .card01 { order: 1; }
+//   .card03 { order: 3; }
+//   .card02 { order: 4; }
+//   .card04 { order: 5; }
+// }
+
+// /* ═══════════════════════════════════════
+//    NUMBER — large ghost numeral
+// ═══════════════════════════════════════ */
+// .num {
+//   display: block;
+//   font-family: var(--font-inter);
+//   font-size: 60px;
+//   font-weight: 300;
+//   line-height: 1;
+//   letter-spacing: 0.02em;
+//   margin-bottom: 8px;
+//   color: rgb(255, 255, 255);
+
+//   @media (max-width: 768px) {
+//     font-size: clamp(44px, 11vw, 72px);
+//     margin-bottom: 6px;
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    CARD BODY TEXT
+// ═══════════════════════════════════════ */
+// .cardBody {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: 18px;
+//   font-weight: 300;
+//   background: linear-gradient(to right, #ffffff, rgba(173, 173, 173, 0.57));
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   line-height: 1.2;
+//   letter-spacing: 0.01em;
+
+//   @media (max-width: 768px) {
+//     font-size: 13px;
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    TABLET — 768px to 1100px
+// ═══════════════════════════════════════ */
+// @media (max-width: 900px) and (min-width: 769px) {
+//   .outer {
+//     min-height: auto;
+//     padding-bottom: 60px;
+//   }
+
+//   .inner {
+//     min-height: 90vw;   /* keep proportions on square-ish viewports */
+//   }
+// }
+
+// /* ═══════════════════════════════════════
+//    MOBILE ONLY
+// ═══════════════════════════════════════ */
+// @media (max-width: 768px) {
+//   .outer {
+//     min-height: auto;
+//     padding-bottom: 48px;
+//   }
+// }
+
+
+// .card {
+//   position: absolute;
+//   z-index: 2;
+//   max-width: clamp(480px, 24vw, 340px);
+//   // padding: 14px 48px 18px;
+//   overflow: hidden; // important
+
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     left: -60px;   // circle ko half bahar rakhega
+//     top: 50%;
+//     transform: translateY(-50%);
+//     width: 160px;
+//     height: 160px;
+//     border-radius: 50%;
+
+//     background: url("/home/bg-elipse.png") no-repeat center/cover;
+
+//     opacity: 0.9;
+//     filter: blur(0.5px);
+
+//     z-index: 0;
+//   }
+// }
+
+// .num,
+// .cardBody {
+//   position: relative;
+//   z-index: 2;
+// }
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+$blue: #3b8eff;
+$dim: rgba(210, 222, 240, 0.55);
+
+/* ═══════════════════════════════════════
+   OUTER SECTION
+═══════════════════════════════════════ */
+.outer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════
+   GHOST "WHY US" TEXT
+═══════════════════════════════════════ */
+.bgText {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-oswald);
+  font-size: clamp(100px, 17vw, 290px);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.07) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media (max-width: 768px) {
+    font-size: clamp(72px, 22vw, 140px);
+    top: 0;
+  }
+
+  @media (max-width: 480px) {
+    font-size: clamp(56px, 24vw, 100px);
+  }
+}
+
+/* ═══════════════════════════════════════
+   INNER
+═══════════════════════════════════════ */
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 150vh;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    padding: 0 0 60px;
+    gap: 0;
+  }
+}
+
+/* ═══════════════════════════════════════
+   DIAMOND
+═══════════════════════════════════════ */
+.diamondWrap {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(900px, 45vw, 1080px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 1100px) {
+    width: clamp(420px, 50vw, 700px);
+  }
+
+  @media (max-width: 768px) {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: clamp(220px, 72vw, 360px);
+    height: auto;
+    margin: 60px auto 8px;
+    order: 1;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  @media (max-width: 480px) {
+    width: clamp(180px, 68vw, 300px);
+    margin: 48px auto 4px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   CARD — glass panel base
+═══════════════════════════════════════ */
+.card {
+  position: absolute;
+  z-index: 2;
+  max-width: clamp(180px, 24vw, 340px);
+  padding: 14px 18px 18px;
+  overflow: hidden;
+
+  /* Entry animation */
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(16px);
+  transition:
+    opacity  0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter   0.7s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: url("/home/bg-elipse.png") no-repeat center/cover;
+    opacity: 0.9;
+    filter: blur(0.5px);
+    z-index: 0;
+  }
+
+  @media (max-width: 1100px) {
+    max-width: clamp(160px, 26vw, 280px);
+    padding: 12px 14px 16px;
+  }
+
+  /* ── MOBILE: in-flow stacked column ── */
+  @media (max-width: 768px) {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-width: 100%;
+    width: 100%;
+    padding: 12px 24px 12px 24px;
+    transform: translateY(16px);
+    margin-bottom: 0;
+
+    /* smaller glow blob on mobile */
+    &::before {
+      width: 100px;
+      height: 100px;
+      left: -36px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 20px 10px 20px;
+  }
+}
+
+/* Triggered when .visible applied to outer */
+.visible .card {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════
+   CARD POSITIONS — desktop only
+═══════════════════════════════════════ */
+
+.card01 {
+  top: 28%;
+  left: clamp(260px, 5.5vw, 80px);
+
+  @media (max-width: 1100px) {
+    top: 26%;
+    left: clamp(12px, 3vw, 48px);
+  }
+}
+
+.card02 {
+  top: 56%;
+  left: clamp(100px, 3.5vw, 56px);
+
+  @media (max-width: 1100px) {
+    top: 54%;
+    left: clamp(8px, 2vw, 32px);
+  }
+}
+
+.card03 {
+  top: 28%;
+  right: clamp(150px, 5.5vw, 80px);
+
+  @media (max-width: 1100px) {
+    top: 26%;
+    right: clamp(12px, 3vw, 48px);
+  }
+}
+
+.card04 {
+  top: 56%;
+  right: clamp(10px, 3.5vw, 36px);
+
+  @media (max-width: 1100px) {
+    top: 54%;
+    right: clamp(8px, 2vw, 32px);
+  }
+}
+
+/* ── Mobile stack order: diamond → 01 → 02 → 03 → 04 ── */
+@media (max-width: 768px) {
+  .card01 { order: 2; }
+  .card02 { order: 3; }
+  .card03 { order: 4; }
+  .card04 { order: 5; }
+}
+
+/* ═══════════════════════════════════════
+   NUMBER
+═══════════════════════════════════════ */
+.num {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  color: rgb(255, 255, 255);
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    font-size: clamp(42px, 12vw, 64px);
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: clamp(36px, 13vw, 56px);
+    margin-bottom: 2px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   CARD BODY TEXT
+═══════════════════════════════════════ */
+.cardBody {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 300;
+  background: linear-gradient(to right, #ffffff, rgba(173, 173, 173, 0.57));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    font-size: clamp(11px, 3.2vw, 14px);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 480px) {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+}
+
+/* ═══════════════════════════════════════
+   TABLET — 769px to 900px
+═══════════════════════════════════════ */
+@media (max-width: 900px) and (min-width: 769px) {
+  .outer {
+    min-height: auto;
+    padding-bottom: 60px;
+  }
+
+  .inner {
+    min-height: 90vw;
+  }
+}
+
+/* ═══════════════════════════════════════
+   MOBILE ONLY
+═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .outer {
+    min-height: auto;
+    padding-bottom: 48px;
+  }
+}

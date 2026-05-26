@@ -1,0 +1,103 @@
+// ============================================================
+// _media-queries.scss — Breakpoint Mixins
+// Base: 16px | em units for better browser zoom handling
+// ============================================================
+//
+// BREAKPOINTS
+// ─────────────────────────────────────────
+// screen-40  →  640px  (sm  — small mobile landscape)
+// screen-48  →  768px  (md  — tablets)
+// screen-64  →  1024px (lg  — small laptops)
+// screen-80  →  1280px (xl  — desktops)
+// screen-96  →  1536px (2xl — large screens)
+// screen-53  →  862px (gaming zone)
+// ─────────────────────────────────────────
+
+// ── Generic Breakpoints ──────────────────────────────────
+
+@mixin screen-40 {
+	@media (min-width: 40em) {
+		@content;
+	}
+}
+
+@mixin screen-53 {
+	@media (min-width: 53.8em) {
+		@content;
+	}
+}
+
+@mixin screen-48 {
+	@media (min-width: 48em) {
+		@content;
+	}
+}
+
+@mixin screen-64 {
+	@media (min-width: 64em) {
+		@content;
+	}
+}
+
+@mixin screen-80 {
+	@media (min-width: 80em) {
+		@content;
+	}
+}
+
+@mixin screen-96 {
+	@media (min-width: 96em) {
+		@content;
+	}
+}
+
+// ── Semantic Aliases (name by PURPOSE, not pixel value) ──
+
+// Navigation breakpoint
+@mixin nav {
+	@include screen-48 {
+		@content;
+	}
+}
+
+// Hero section breakpoint
+@mixin hero {
+	@include screen-64 {
+		@content;
+	}
+}
+
+// Section/card layouts
+@mixin section {
+	@include screen-48 {
+		@content;
+	}
+}
+
+// Mobile-only styles
+@mixin mobile-only {
+	@media (max-width: 39.9375em) {
+		@content;
+	}
+}
+
+// Tablet and below
+@mixin tablet-down {
+	@media (max-width: 63.9375em) {
+		@content;
+	}
+}
+
+// Touch device
+@mixin touch {
+	@media (hover: none) and (pointer: coarse) {
+		@content;
+	}
+}
+
+// High resolution screens
+@mixin retina {
+	@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+		@content;
+	}
+}

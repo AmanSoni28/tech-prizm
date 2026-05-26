@@ -1,0 +1,51 @@
+.homeLayout {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* BG wrapper */
+.bgWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Actual image */
+.bgImage {
+  width: 100%;
+  height: auto !important; // important
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Desktop visible */
+.desktopBg {
+  display: block;
+}
+
+/* Mobile hidden */
+.mobileBg {
+  display: none;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .desktopBg {
+    display: none;
+  }
+
+  .mobileBg {
+    display: block;
+  }
+}

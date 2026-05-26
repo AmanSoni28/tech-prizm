@@ -1,0 +1,565 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TECH PRIZM — NAVBAR
+// Font: var(--font-audiowide) pulled from global main.scss
+//
+// Glass border technique:
+//   radial-gradient LIGHT glow at two opposite corners
+//   radial-gradient transparent at the other two corners
+//   mask-composite: exclude → only the 1px border strip is visible
+//
+//   Outer pill + Connect → LIGHT at top-left + bottom-right
+//   Active inner pill   → LIGHT at top-right + bottom-left (flipped)
+// ─────────────────────────────────────────────────────────────────────────────
+
+$bp-nav: 768px;
+
+// ── Glass-border mixin ────────────────────────────────────────────────────────
+// $radius  → border-radius value
+// $flip    → false : light corners at top-left  + bottom-right
+//            true  : light corners at top-right + bottom-left
+// $glow    → highlight colour  (default white)
+// $pad     → border thickness  (default 1px)
+@mixin glass-border(
+  $radius: 50px,
+  $flip: false,
+  $glow: rgba(255, 255, 255, 1),
+  $pad: 1.5px
+) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    padding: $pad;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+
+    @if $flip {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.04) 0%,
+          rgba(255, 255, 255, 0.18) 100%
+        ),
+        radial-gradient(
+          circle at top left,
+          transparent 0px,
+          transparent 14px,
+          transparent 40px
+        ),
+        radial-gradient(
+          circle at bottom right,
+          transparent 0px,
+          transparent 14px,
+          transparent 40px
+        ),
+        radial-gradient(
+          circle at top right,
+          #{$glow} 0px,
+          rgba(255, 255, 255, 0.7) 13px,
+          transparent 28px
+        ),
+        radial-gradient(
+          circle at bottom left,
+          #{$glow} 0px,
+          rgba(255, 255, 255, 0.7) 13px,
+          transparent 28px
+        );
+    } @else {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.04) 100%
+        ),
+        radial-gradient(
+          circle at top right,
+          transparent 0px,
+          transparent 14px,
+          transparent 40px
+        ),
+        radial-gradient(
+          circle at bottom left,
+          transparent 0px,
+          transparent 14px,
+          transparent 40px
+        ),
+        radial-gradient(
+          circle at top left,
+          #{$glow} 0px,
+          rgba(255, 255, 255, 0.7) 13px,
+          transparent 28px
+        ),
+        radial-gradient(
+          circle at bottom right,
+          #{$glow} 0px,
+          rgba(255, 255, 255, 0.7) 13px,
+          transparent 28px
+        );
+    }
+
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NAVBAR WRAPPER
+// ─────────────────────────────────────────────────────────────────────────────
+.navbar {
+  position: relative;
+}
+
+.navbarHidden .header {
+  transform: translateY(-110%);
+}
+
+.navbarScrolled .header {
+  background-color: rgba(4, 10, 22, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HEADER
+// ─────────────────────────────────────────────────────────────────────────────
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  padding: 2px 100px;
+  position: relative;
+  transition: padding 0.3s ease;
+
+  @media (max-width: $bp-nav) {
+    padding: 16px 24px;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LOGO
+// ─────────────────────────────────────────────────────────────────────────────
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  flex-shrink: 0;
+  z-index: 10;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+
+  &:hover {
+    opacity: 0.82;
+    transform: scale(1.04);
+  }
+}
+
+.logoImg {
+  object-fit: contain;
+  display: block;
+  width: 150px;
+  height: 120px;
+
+  @media (max-width: $bp-nav) {
+    width: 112px !important;
+    height: auto !important;
+  }
+}
+
+.logoText {
+  // ← global CSS variable from main.scss / layout.tsx (next/font)
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--white);
+
+  @media (max-width: $bp-nav) {
+    font-size: 9px;
+    letter-spacing: 0.24em;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CENTER NAV — desktop only
+// ─────────────────────────────────────────────────────────────────────────────
+.navCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+
+  @media (max-width: $bp-nav) {
+    display: none;
+  }
+}
+
+// Outer pill — glass: LIGHT at top-left + bottom-right
+.navPill {
+  @include glass-border(50px, false);
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.048);
+  border-radius: 50px;
+  padding: 5px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.navLink {
+  display: inline-block;
+  padding: 7px 40px;
+  border-radius: 44px;
+  // ← global CSS variable
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  white-space: nowrap;
+  position: relative;
+  transition:
+    color 0.22s ease,
+    background 0.22s ease;
+
+  &:hover:not(.navLinkActive) {
+    color: #6ab8e0;
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+// Active inner pill — glass: LIGHT at top-right + bottom-left (flipped)
+.navLinkActive {
+  @include glass-border(44px, true);
+  color: #6ab8e0 !important;
+  background: rgba(255, 255, 255, 0.065);
+
+  &:hover {
+    color: #6ab8e0 !important;
+    background: rgba(255, 255, 255, 0.065);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONNECT BUTTON — desktop only
+// ─────────────────────────────────────────────────────────────────────────────
+.connectWrap {
+  @include glass-border(44px, false);
+  margin-left: auto;
+  flex-shrink: 0;
+  z-index: 10;
+
+  @media (max-width: $bp-nav) {
+    display: none;
+  }
+}
+
+.connectBtn {
+  display: inline-block;
+  padding: 9px 30px;
+  border-radius: 44px;
+  // ← global CSS variable
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+  transition:
+    color 0.22s ease,
+    background 0.22s ease;
+
+  &:hover {
+    color: #6ab8e0;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HAMBURGER — mobile only
+// ─────────────────────────────────────────────────────────────────────────────
+.hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+  z-index: 250;
+  padding: 8px;
+  flex-shrink: 0;
+
+  @include glass-border(10px, false);
+
+  @media (max-width: $bp-nav) {
+    display: flex;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+}
+
+.bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburgerOpen {
+  .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  &:hover .bar {
+    background: var(--white);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// OVERLAY — mobile
+// ─────────────────────────────────────────────────────────────────────────────
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 150;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  @media (min-width: calc($bp-nav + 1px)) {
+    display: none;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MOBILE DRAWER
+// ─────────────────────────────────────────────────────────────────────────────
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 80vw);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 88px 24px 36px;
+  background: rgba(4, 10, 24, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  // Left-edge glow (only relevant side on a right-side drawer)
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 20%,
+      rgba(255, 255, 255, 0.55) 80%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  transform: translateX(100%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (min-width: calc($bp-nav + 1px)) {
+    display: none;
+  }
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+// ── CLOSE BUTTON (X) inside drawer ──────────────────────────────────────────
+.drawerClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 210;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+
+  @include glass-border(40px, false);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.02);
+  }
+}
+
+// X icon styling (simple text or pseudo-element)
+.drawerClose::before {
+  content: "✕";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.drawerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  gap: 0;
+}
+
+.drawerLink {
+  display: block;
+  padding: 14px 16px;
+  // ← global CSS variable
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+  font-size: var(--fs-md);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    padding-left 0.2s ease;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.04);
+    padding-left: 22px;
+  }
+}
+
+.drawerLinkActive {
+  color: #6ab8e0 !important;
+  background: rgba(106, 184, 224, 0.07);
+  border-left: 2px solid #6ab8e0;
+
+  &:hover {
+    color: #6ab8e0 !important;
+    padding-left: 16px;
+  }
+}
+
+.drawerConnect {
+  display: block;
+  margin-top: 24px;
+  padding: 13px 16px;
+  border-radius: var(--radius-full);
+  // ← global CSS variable
+  font-family: var(--font-audiowide), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.drawerLogo {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}

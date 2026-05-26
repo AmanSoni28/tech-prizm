@@ -1,0 +1,49 @@
+// ============================================================
+// _fonts.scss — Local Font Registration
+// ============================================================
+//
+// Google Fonts (Montserrat, Poppins, Oswald, Allerta Stencil,
+// Ephesis) are loaded via next/font/google in layout.tsx
+// and injected as CSS variables:
+//
+//   --font-montserrat
+//   --font-poppins       ← primary / body font
+//   --font-oswald
+//   --font-allerta
+//   --font-ephesis
+//
+// Only Broken Horizon is registered here because it is a
+// custom/purchased font not available on Google Fonts.
+// Place the font files in: public/fonts/
+// ─────────────────────────────────────────────────────────
+
+@font-face {
+	font-family: "Broken Horizon";
+	src: url("/fonts/BrokenHorizon.woff2") format("woff2"),
+		 url("/fonts/BrokenHorizon.ttf") format("truetype");
+	font-weight: 400;
+	font-display: swap;
+	font-style: normal;
+}
+
+// ── Font Size Scale (rem) ─────────────────────────────────
+// Converted from design spec (base 16px):
+//
+//  5px  → 0.3125rem
+//  8px  → 0.5rem
+// 10px  → 0.625rem
+// 13px  → 0.8125rem
+// 15px  → 0.9375rem
+// 17px  → 1.0625rem
+// 20px  → 1.25rem
+// 25px  → 1.5625rem
+// 28px  → 1.75rem
+// 30px  → 1.875rem
+// 35px  → 2.1875rem
+// 40px  → 2.5rem
+// 50px  → 3.125rem
+// 60px  → 3.75rem
+// 70px  → 4.375rem
+// 90px  → 5.625rem
+//120px  → 7.5rem
+// ─────────────────────────────────────────────────────────

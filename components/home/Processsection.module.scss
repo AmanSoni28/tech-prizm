@@ -1,0 +1,1367 @@
+// /* ═══════════════════════════════════════════════════════════════
+//    PROCESS SECTION  ·  "THE SHAPE OF OUR WORK"
+//    All children absolutely positioned — exact Figma proportions
+//    Section aspect ≈ 2:1 (1512 × 757 Figma canvas)
+
+//    Column breakpoints (% of total width):
+//      0        21%     38%      55%           79%     100%
+//      |        |       |        |             |        |
+//      [left-bg][card01][card02] [ghost / c03] [c04/right]
+
+//    Row breakpoints (% of total height):
+//      0%  ─── top cards (02, 04) ──── 43%
+//      43% ─── bot cards (01, 03) ──── 81%
+//      81% ─── decorative bottom ────  100%
+// ═══════════════════════════════════════════════════════════════ */
+
+// /* ── Tokens ── */
+// $blue: #1e9cff;
+// $blue-bright: #2196ff;
+// $white: #ffffff;
+// $dim: rgba(255, 255, 255, 0.55);
+// $dim2: rgba(255, 255, 255, 0.38);
+// $border: rgba(255, 255, 255, 0.12);
+// $dark-card: #070d1c;
+// $notch: 30px;
+
+// /* ════════════════════════════════════════════════
+//    SECTION SHELL
+// ════════════════════════════════════════════════ */
+// .section {
+//   position: relative;
+//   width: 100%;
+//   /* 2:1 ratio on desktop */
+//   height: clamp(520px, 52vw, 920px);
+//   overflow: hidden;
+//   //   background: radial-gradient(
+//   //     ellipse 70% 80% at 62% 45%,
+//   //     #0b1e42 0%,
+//   //     #040c1e 45%,
+//   //     #020810 100%
+//   //   );
+
+//   /* Mobile: auto height */
+//   @media (max-width: 860px) {
+//     height: auto;
+//     min-height: 100vh;
+//   }
+// }
+
+// /* Subtle extra radial glow where ghost text lives */
+// .bgGlow {
+//   position: absolute;
+//   pointer-events: none;
+//   z-index: 0;
+// }
+
+// /* ════════════════════════════════════════════════
+//    SCROLL REVEAL
+// ════════════════════════════════════════════════ */
+// .badge,
+// .heading,
+// .desc,
+// .c01,
+// .c02,
+// .c03,
+// .c04,
+// .tagline,
+// .cta {
+//   opacity: 0;
+//   transition:
+//     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+//     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+// }
+
+// .badge {
+//   transform: translateY(-10px);
+//   transition-delay: 0s;
+// }
+// .heading {
+//   transform: translateY(16px);
+//   transition-delay: 0.06s;
+// }
+// .desc {
+//   transform: translateY(16px);
+//   transition-delay: 0.12s;
+// }
+// .c02 {
+//   transform: translateY(-12px);
+//   transition-delay: 0.1s;
+// }
+// .c04 {
+//   transform: translateY(-12px);
+//   transition-delay: 0.16s;
+// }
+// .c01 {
+//   transform: translateY(12px);
+//   transition-delay: 0.2s;
+// }
+// .c03 {
+//   transform: translateY(12px);
+//   transition-delay: 0.26s;
+// }
+// .tagline {
+//   transform: translateY(12px);
+//   transition-delay: 0.3s;
+// }
+// .cta {
+//   transform: translateY(8px);
+//   transition-delay: 0.38s;
+// }
+
+// .vis {
+//   .badge,
+//   .heading,
+//   .desc,
+//   .c01,
+//   .c02,
+//   .c03,
+//   .c04,
+//   .tagline,
+//   .cta {
+//     opacity: 1;
+//     transform: translateY(0) translateX(0);
+//   }
+// }
+
+// /* ════════════════════════════════════════════════
+//    ROBOT IMAGE
+//    bottom: 0, left: 0, bleeds to ~43% width
+// ════════════════════════════════════════════════ */
+// .robot {
+//   position: absolute;
+//   bottom: 0;
+//   left: -50;
+//   top: 20%;
+//   width: 50%;
+//   height: 95%;
+//   z-index: 1;
+//   pointer-events: none;
+
+//   @media (max-width: 860px) {
+//     position: relative;
+//     width: 100%;
+//     height: clamp(260px, 55vw, 380px);
+//   }
+// }
+
+// /* ════════════════════════════════════════════════
+//    LEFT CONTENT  (badge · heading · desc)
+//    Floats over robot in top-left
+// ════════════════════════════════════════════════ */
+// .leftContent {
+//   position: absolute;
+//   top: clamp(28px, 5.5%, 52px);
+//   left: clamp(28px, 4%, 52px);
+//   z-index: 4;
+//   width: 36%;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 0;
+
+//   @media (max-width: 860px) {
+//     position: relative;
+//     top: auto;
+//     left: auto;
+//     width: 100%;
+//     padding: 36px 24px 24px;
+//   }
+// }
+
+// /* "OUR PROCESS" pill badge */
+// .badge {
+//   display: inline-flex;
+//   width: fit-content;
+//   align-items: center;
+//   padding: 6px 20px;
+//   border-radius: 100px;
+//   border: 1px solid rgba(255, 255, 255, 0.26);
+//   background: rgba(255, 255, 255, 0.06);
+//   backdrop-filter: blur(6px);
+//   font-family: var(--font-poppins);
+//   font-size: 20px;
+//   font-weight: 300;
+//   letter-spacing: 0.18em;
+//   color: $white;
+//   text-transform: uppercase;
+//   margin-bottom: 18px;
+// }
+
+// /* Main heading */
+// .heading {
+//   margin: 0 0 16px;
+//   font-family: var(--font-audiowide);
+//   font-size: 48px;
+//   font-weight: 400;
+//   background: linear-gradient(to bottom, #ffffff, rgba(173, 173, 173, 0.57));
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   line-height: 1.08;
+//   text-transform: uppercase;
+//   letter-spacing: 0.03em;
+// }
+
+// /* Body description */
+// .desc {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: clamp(18px, 0.95vw, 13.5px);
+//   font-weight: 300;
+//   background: linear-gradient(to right, rgba(173, 173, 173, 0.67), #ffffff);
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   line-height: 1.72;
+//   max-width: 350px;
+// }
+
+// /* ════════════════════════════════════════════════
+//    GHOST TEXT  "ORE/ RING/ AFT/"
+//    Behind everything, x: 55–79%, full height
+// ════════════════════════════════════════════════ */
+// .ghost {
+//   position: absolute;
+//   top: 0;
+//   left: 55%;
+//   width: 24%;
+//   height: 100%;
+//   z-index: 0;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   pointer-events: none;
+//   user-select: none;
+//   line-height: 0.9;
+//   padding-left: 10px;
+//   gap: 0;
+
+//   span {
+//     display: block;
+//     font-family: var(--font-audiowide);
+//     font-size: clamp(44px, 7.5vw, 106px);
+//     font-weight: 700;
+//     letter-spacing: 0.02em;
+//     color: rgba(255, 255, 255, 0.08);
+//     text-transform: uppercase;
+//     white-space: nowrap;
+//   }
+// }
+
+// /* ════════════════════════════════════════════════
+//    CARD BASE
+// ════════════════════════════════════════════════ */
+// .card {
+//   position: absolute;
+//   z-index: 2;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: space-between;
+//   overflow: hidden;
+
+//   @media (max-width: 860px) {
+//     position: relative;
+//     top: auto !important;
+//     left: auto !important;
+//     right: auto !important;
+//     width: 100% !important;
+//     height: auto !important;
+//     min-height: 160px;
+//   }
+// }
+
+// /* Content anchored to bottom of card */
+// .cardBottom {
+//   margin-top: auto;
+// }
+
+// /* ── Large number (top-right, absolute) ── */
+// .num {
+//   position: absolute;
+//   top: 10px;
+//   right: 14px;
+//   font-family: var(--font-inter);
+//   font-size: clamp(32px, 5vw, 70px);
+//   font-weight: 300;
+//   line-height: 1;
+//   letter-spacing: 0.04em;
+//   color: rgb(255, 255, 255);
+// }
+
+// /* ── Title ── */
+// .cardTitle {
+//   margin: 0 0 6px;
+//   font-family: var(--font-inter);
+//   font-size: clamp(10px, 1.1vw, 22px);
+//   font-weight: 700;
+//   letter-spacing: 0.1em;
+//   text-transform: uppercase;
+//   color: $white;
+//   line-height: 1.2;
+// }
+
+// /* ── Body ── */
+// .cardBody {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: clamp(9px, 0.85vw, 15px);
+//   font-weight: 300;
+//   color: rgba(255, 255, 255, 0.866);
+//   line-height: 1.65;
+// }
+
+// /* ════════════════════════════════════════════════
+//    CARD 02 — WHITE  ·  top: 0%  left: 38%  w:17% h:43%
+// ════════════════════════════════════════════════ */
+// .c02 {
+//   top: 8%;
+//   left: 38%;
+//   width: 17%;
+//   height: 35%;
+//   background: #eef4fa;
+//   justify-content: flex-start;
+//   padding: clamp(14px, 2.5vh, 26px) clamp(14px, 1.8vw, 22px);
+
+//   /* Notched top-right corner */
+//   clip-path: polygon(
+//     0 0,
+//     calc(100% - #{$notch}) 0,
+//     100% #{$notch},
+//     100% 100%,
+//     0 100%
+//   );
+// }
+
+// /* Fold shadow on the notch */
+// .fold {
+//   position: absolute;
+//   top: 0;
+//   right: 0;
+//   width: $notch;
+//   height: $notch;
+//   background: linear-gradient(
+//     225deg,
+//     #b8cad8 0%,
+//     #cddae6 50%,
+//     transparent 100%
+//   );
+//   clip-path: polygon(0 0, 100% 100%, 100% 0);
+//   pointer-events: none;
+//   z-index: 1;
+// }
+
+// /* Card 02 number — blue, in-flow at top */
+// .num02 {
+//   display: block;
+//   font-family: var(--font-inter);
+//   font-size: clamp(38px, 5.5vw, 70px);
+//   font-weight: 300;
+//   line-height: 1;
+//   letter-spacing: 0.04em;
+//   color: $blue-bright;
+//   margin-bottom: clamp(10px, 2vh, 22px);
+// }
+
+// .title02 {
+//   margin: 0 0 7px;
+//   font-family: var(--font-inter);
+//   font-size: clamp(10px, 1.1vw, 22px);
+//   font-weight: 800;
+//   letter-spacing: 0.05em;
+//   text-transform: uppercase;
+//   color: #000000;
+//   line-height: 1.2;
+// }
+
+// .body02 {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: clamp(9px, 0.85vw, 15px);
+//   font-weight: 300;
+//   color: #6e6c6c;
+//   line-height: 1.65;
+// }
+
+// /* ════════════════════════════════════════════════
+//    CARD 04 — GLASS  ·  top: 0%  right: 0  w:21% h:43%
+//    Glassmorphism · blur · shining gradient border
+// ════════════════════════════════════════════════ */
+// .c04 {
+//   top: 8%;
+//   right: 2%;
+//   width: 21%;
+//   height: 35%;
+//   padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+
+//   /* Deeper glass */
+//   background: rgba(6, 14, 34, 0.38);
+//   backdrop-filter: blur(32px) saturate(160%);
+//   -webkit-backdrop-filter: blur(32px) saturate(160%);
+//   border: none;
+
+//   /* TOP — full bright 1px line with glow */
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     right: 0;
+//     height: 1px;
+//     background: rgba(255, 255, 255, 0.9);
+//     box-shadow:
+//       0 0 8px rgba(255, 255, 255, 0.65),
+//       0 0 22px rgba(255, 255, 255, 0.22);
+//     pointer-events: none;
+//     z-index: 3;
+//   }
+
+//   /* LEFT + RIGHT — top half visible, fades to nothing */
+//   &::after {
+//     content: "";
+//     position: absolute;
+//     inset: 0;
+//     pointer-events: none;
+//     z-index: 3;
+//     background:
+//       linear-gradient(
+//           180deg,
+//           rgba(255, 255, 255, 0.72) 0%,
+//           rgba(255, 255, 255, 0) 55%
+//         )
+//         left / 1px 100% no-repeat,
+//       linear-gradient(
+//           180deg,
+//           rgba(255, 255, 255, 0.72) 0%,
+//           rgba(255, 255, 255, 0) 55%
+//         )
+//         right / 1px 100% no-repeat;
+//   }
+// }
+// /* ════════════════════════════════════════════════
+//    CARD 01 — GLASS  ·  top: 43%  left: 21%  w:17% h:38%
+//    Glassmorphism · blur · shining gradient border
+// ════════════════════════════════════════════════ */
+// .c01 {
+//   top: 43%;
+//   left: 21%;
+//   width: 17%;
+//   height: 32%;
+//   padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+
+//   /* Deeper glass */
+//   background: rgba(6, 14, 34, 0.38);
+//   backdrop-filter: blur(32px) saturate(160%);
+//   -webkit-backdrop-filter: blur(32px) saturate(160%);
+//   border: none;
+//   position: relative; /* Added for pseudo-element positioning */
+
+//   /* TOP — full bright 1px line with glow */
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     right: 0;
+//     height: 1px;
+//     background: rgba(255, 255, 255, 0.9);
+//     box-shadow:
+//       0 0 8px rgba(255, 255, 255, 0.65),
+//       0 0 22px rgba(255, 255, 255, 0.22);
+//     pointer-events: none;
+//     z-index: 3;
+//   }
+
+//   /* LEFT + RIGHT — longer side borders (extends 70% down) */
+//   &::after {
+//     content: "";
+//     position: absolute;
+//     inset: 0;
+//     pointer-events: none;
+//     z-index: 2;
+//     background:
+//       linear-gradient(
+//           180deg,
+//           rgba(255, 255, 255, 0.72) 0%,
+//           rgba(255, 255, 255, 0.45) 25%,
+//           rgba(255, 255, 255, 0.15) 50%,
+//           rgba(255, 255, 255, 0.02) 70%,
+//           rgba(255, 255, 255, 0) 100%
+//         )
+//         left / 1px 100% no-repeat,
+//       linear-gradient(
+//           180deg,
+//           rgba(255, 255, 255, 0.72) 0%,
+//           rgba(255, 255, 255, 0.45) 25%,
+//           rgba(255, 255, 255, 0.15) 50%,
+//           rgba(255, 255, 255, 0.02) 70%,
+//           rgba(255, 255, 255, 0) 100%
+//         )
+//         right / 1px 100% no-repeat;
+//   }
+// }
+
+// /* ════════════════════════════════════════════════
+//    CARD 03 — BLUE  ·  top: 43%  left: 55%  w:24% h:38%
+// ════════════════════════════════════════════════ */
+// .c03 {
+//   top: 43%;
+//   left: 55%;
+//   width: 22%;
+//   height: 32%;
+//   background: linear-gradient(150deg, #0a5aff 0%, #1a8fff 50%, #3bbdff 100%);
+//   border: none;
+//   padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+// }
+
+// /* Card 03 specific overrides */
+// .num03 {
+//   position: absolute;
+//   top: 10px;
+//   right: 14px;
+//   font-family: var(--font-inter);
+//   font-size: clamp(32px, 5vw, 70px);
+//   font-weight: 300;
+//   line-height: 1;
+//   letter-spacing: 0.04em;
+//   color: rgb(255, 255, 255);
+// }
+
+// .cardTitle03 {
+//   margin: 0 0 6px;
+//   font-family: var(--font-inter);
+//   font-size: clamp(10px, 1.1vw, 22px);
+//   font-weight: 800;
+//   letter-spacing: 0.1em;
+//   text-transform: uppercase;
+//   color: $white;
+// }
+
+// .cardBody03 {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: clamp(9px, 0.85vw, 15px);
+//   font-weight: 300;
+//   color: rgb(255, 255, 255);
+//   line-height: 1.65;
+// }
+
+// /* ════════════════════════════════════════════════
+//    RIGHT  ·  top: 43%  right: 0  w:21%  h: auto
+// ════════════════════════════════════════════════ */
+// .right {
+//   position: absolute;
+//   top: 43%;
+//   right: 0;
+//   width: 21%;
+//   // height: 57%;
+//   z-index: 3;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   gap: clamp(120px, 3.5vh, 36px);
+//   padding: clamp(16px, 2.5vh, 28px) clamp(16px, 2vw, 28px);
+
+//   @media (max-width: 860px) {
+//     position: relative;
+//     top: auto;
+//     right: auto;
+//     width: 100%;
+//     height: auto;
+//     padding: 28px 24px;
+//   }
+// }
+
+// .tagline {
+//   margin: 0;
+//   font-family: var(--font-inter);
+//   font-size: clamp(13px, 1.35vw, 19px);
+//   font-weight: 700;
+//   color: $white;
+//   line-height: 1.5;
+//   letter-spacing: 0.01em;
+// }
+
+// .hi {
+//   color: $blue;
+// }
+
+// .cta {
+//   display: inline-flex;
+//   width: fit-content;
+//   font-family: var(--font-inter);
+//   font-size: clamp(9px, 0.78vw, 15px);
+//   font-weight: 300;
+//   letter-spacing: 0.48em;
+//   text-transform: uppercase;
+//   color: rgba(255, 255, 255, 0.725);
+//   text-decoration: none;
+//   padding-bottom: 5px;
+//   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+//   transition:
+//     color 0.25s ease,
+//     border-color 0.25s ease;
+
+//   &:hover {
+//     color: $blue;
+//     border-color: $blue;
+//   }
+// }
+
+// /* ════════════════════════════════════════════════
+//    MOBILE — stack all elements vertically
+// ════════════════════════════════════════════════ */
+// @media (max-width: 860px) {
+//   .section {
+//     display: flex;
+//     flex-direction: column;
+//   }
+
+//   .bgGlow {
+//     display: none;
+//   }
+
+//   .ghost {
+//     display: none; /* hide on mobile for clarity */
+//   }
+
+//   .leftContent {
+//     order: 1;
+//   }
+
+//   .robot {
+//     order: 2;
+//   }
+
+//   .c02 {
+//     order: 3;
+//     clip-path: none;
+//     padding: 20px;
+//   }
+//   .fold {
+//     display: none;
+//   }
+
+//   .c04 {
+//     order: 4;
+//   }
+//   .c01 {
+//     order: 5;
+//   }
+//   .c03 {
+//     order: 6;
+//   }
+
+//   .right {
+//     order: 7;
+//   }
+// }
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PROCESS SECTION  ·  "THE SHAPE OF OUR WORK"
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Tokens ── */
+$blue: #1e9cff;
+$blue-bright: #2196ff;
+$white: #ffffff;
+$dim: rgba(255, 255, 255, 0.55);
+$dim2: rgba(255, 255, 255, 0.38);
+$border: rgba(255, 255, 255, 0.12);
+$dark-card: #070d1c;
+$notch: 30px;
+
+/* ════════════════════════════════════════════════
+   SECTION SHELL
+════════════════════════════════════════════════ */
+.section {
+  position: relative;
+  width: 100%;
+  height: clamp(520px, 52vw, 920px);
+  overflow: hidden;
+
+  @media (max-width: 1024px) {
+    height: clamp(480px, 58vw, 800px);
+  }
+
+  @media (max-width: 860px) {
+    height: auto;
+    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+}
+
+.bgGlow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════════ */
+.badge,
+.heading,
+.desc,
+.c01,
+.c02,
+.c03,
+.c04,
+.tagline,
+.cta {
+  opacity: 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge  { transform: translateY(-10px); transition-delay: 0s; }
+.heading { transform: translateY(16px); transition-delay: 0.06s; }
+.desc   { transform: translateY(16px); transition-delay: 0.12s; }
+.c02    { transform: translateY(-12px); transition-delay: 0.1s; }
+.c04    { transform: translateY(-12px); transition-delay: 0.16s; }
+.c01    { transform: translateY(12px);  transition-delay: 0.2s; }
+.c03    { transform: translateY(12px);  transition-delay: 0.26s; }
+.tagline { transform: translateY(12px); transition-delay: 0.3s; }
+.cta    { transform: translateY(8px);  transition-delay: 0.38s; }
+
+.vis {
+  .badge, .heading, .desc,
+  .c01, .c02, .c03, .c04,
+  .tagline, .cta {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* ════════════════════════════════════════════════
+   ROBOT IMAGE
+════════════════════════════════════════════════ */
+.robot {
+  position: absolute;
+  bottom: 0;
+  left: -50px;
+  top: 20%;
+  width: 50%;
+  height: 95%;
+  z-index: 1;
+  pointer-events: none;
+
+  @media (max-width: 1024px) {
+    width: 45%;
+    left: -20px;
+  }
+
+  @media (max-width: 860px) {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: clamp(200px, 52vw, 340px);
+    order: 2;
+  }
+
+  @media (max-width: 480px) {
+    height: clamp(160px, 50vw, 260px);
+  }
+}
+
+/* ════════════════════════════════════════════════
+   LEFT CONTENT
+════════════════════════════════════════════════ */
+.leftContent {
+  position: absolute;
+  top: clamp(28px, 5.5%, 52px);
+  left: clamp(28px, 4%, 52px);
+  z-index: 4;
+  width: 36%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  @media (max-width: 1024px) {
+    width: 40%;
+  }
+
+  @media (max-width: 860px) {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 36px 24px 20px;
+    order: 1;
+  }
+
+  @media (max-width: 480px) {
+    padding: 28px 20px 16px;
+  }
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-poppins);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: $white;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+
+  @media (max-width: 860px) {
+    font-size: 13px;
+    padding: 5px 16px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 11px;
+    padding: 4px 14px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Heading */
+.heading {
+  margin: 0 0 16px;
+  font-family: var(--font-audiowide);
+  font-size: 48px;
+  font-weight: 400;
+  background: linear-gradient(to bottom, #ffffff, rgba(173, 173, 173, 0.57));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  @media (max-width: 1024px) {
+    font-size: 36px;
+  }
+
+  @media (max-width: 860px) {
+    font-size: clamp(22px, 6vw, 36px);
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: clamp(20px, 6.5vw, 30px);
+    margin-bottom: 8px;
+  }
+}
+
+/* Desc */
+.desc {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: clamp(13px, 0.95vw, 16px);
+  font-weight: 300;
+  background: linear-gradient(to right, rgba(173, 173, 173, 0.67), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.72;
+  max-width: 350px;
+
+  @media (max-width: 860px) {
+    font-size: clamp(12px, 3.2vw, 15px);
+    max-width: 100%;
+    line-height: 1.6;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   GHOST TEXT
+════════════════════════════════════════════════ */
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 55%;
+  width: 24%;
+  height: 100%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  line-height: 0.9;
+  padding-left: 10px;
+  gap: 0;
+
+  span {
+    display: block;
+    font-family: var(--font-audiowide);
+    font-size: clamp(44px, 7.5vw, 106px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.08);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CARD BASE
+════════════════════════════════════════════════ */
+.card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+  @media (max-width: 860px) {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 150px;
+    margin: 0;
+  }
+}
+
+.cardBottom {
+  margin-top: auto;
+}
+
+/* Large number */
+.num {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: var(--font-inter);
+  font-size: clamp(32px, 5vw, 70px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgb(255, 255, 255);
+
+  @media (max-width: 860px) {
+    font-size: clamp(48px, 12vw, 72px);
+    top: 12px;
+    right: 18px;
+  }
+}
+
+.cardTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-inter);
+  font-size: clamp(10px, 1.1vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $white;
+  line-height: 1.2;
+
+  @media (max-width: 860px) {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+}
+
+.cardBody {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: clamp(9px, 0.85vw, 15px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.866);
+  line-height: 1.65;
+
+  @media (max-width: 860px) {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.5;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CARD 01 — GLASS  (bottom-left on desktop)
+════════════════════════════════════════════════ */
+.c01 {
+  top: 43%;
+  left: 21%;
+  width: 17%;
+  height: 32%;
+  padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+  background: rgba(6, 14, 34, 0.38);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: none;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 0 8px rgba(255, 255, 255, 0.65),
+      0 0 22px rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.45) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0) 100%)
+        left / 1px 100% no-repeat,
+      linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.45) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0) 100%)
+        right / 1px 100% no-repeat;
+  }
+
+  @media (max-width: 860px) {
+    order: 3;
+    padding: 20px 20px 24px;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CARD 02 — WHITE  (top-center-left on desktop)
+════════════════════════════════════════════════ */
+.c02 {
+  top: 8%;
+  left: 38%;
+  width: 17%;
+  height: 35%;
+  background: #eef4fa;
+  justify-content: flex-start;
+  padding: clamp(14px, 2.5vh, 26px) clamp(14px, 1.8vw, 22px);
+  clip-path: polygon(
+    0 0,
+    calc(100% - #{$notch}) 0,
+    100% #{$notch},
+    100% 100%,
+    0 100%
+  );
+
+  @media (max-width: 860px) {
+    order: 4;
+    clip-path: none;
+    padding: 20px 20px 24px;
+  }
+}
+
+.fold {
+  position: absolute;
+  top: 0; right: 0;
+  width: $notch;
+  height: $notch;
+  background: linear-gradient(225deg, #b8cad8 0%, #cddae6 50%, transparent 100%);
+  clip-path: polygon(0 0, 100% 100%, 100% 0);
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}
+
+.num02 {
+  display: block;
+  font-family: var(--font-inter);
+  font-size: clamp(38px, 5.5vw, 70px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: $blue-bright;
+  margin-bottom: clamp(10px, 2vh, 22px);
+
+  @media (max-width: 860px) {
+    font-size: clamp(48px, 12vw, 72px);
+    margin-bottom: 8px;
+  }
+}
+
+.title02 {
+  margin: 0 0 7px;
+  font-family: var(--font-inter);
+  font-size: clamp(10px, 1.1vw, 22px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000000;
+  line-height: 1.2;
+
+  @media (max-width: 860px) {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+}
+
+.body02 {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: clamp(9px, 0.85vw, 15px);
+  font-weight: 300;
+  color: #6e6c6c;
+  line-height: 1.65;
+
+  @media (max-width: 860px) {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.5;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CARD 03 — BLUE  (bottom-center on desktop)
+════════════════════════════════════════════════ */
+.c03 {
+  top: 43%;
+  left: 55%;
+  width: 22%;
+  height: 32%;
+  background: linear-gradient(150deg, #0a5aff 0%, #1a8fff 50%, #3bbdff 100%);
+  border: none;
+  padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+
+  @media (max-width: 860px) {
+    order: 5;
+    padding: 20px 20px 24px;
+  }
+}
+
+.num03 {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: var(--font-inter);
+  font-size: clamp(32px, 5vw, 70px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgb(255, 255, 255);
+
+  @media (max-width: 860px) {
+    font-size: clamp(48px, 12vw, 72px);
+    top: 12px;
+    right: 18px;
+  }
+}
+
+.cardTitle03 {
+  margin: 0 0 6px;
+  font-family: var(--font-inter);
+  font-size: clamp(10px, 1.1vw, 22px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $white;
+
+  @media (max-width: 860px) {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+}
+
+.cardBody03 {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: clamp(9px, 0.85vw, 15px);
+  font-weight: 300;
+  color: rgb(255, 255, 255);
+  line-height: 1.65;
+
+  @media (max-width: 860px) {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.5;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CARD 04 — GLASS  (top-right on desktop)
+════════════════════════════════════════════════ */
+.c04 {
+  top: 8%;
+  right: 2%;
+  width: 21%;
+  height: 35%;
+  padding: clamp(12px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+  background: rgba(6, 14, 34, 0.38);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 0 8px rgba(255, 255, 255, 0.65),
+      0 0 22px rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 55%)
+        left / 1px 100% no-repeat,
+      linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 55%)
+        right / 1px 100% no-repeat;
+  }
+
+  @media (max-width: 860px) {
+    order: 6;
+    padding: 20px 20px 24px;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   RIGHT — tagline + CTA
+════════════════════════════════════════════════ */
+.right {
+  position: absolute;
+  top: 43%;
+  right: 0;
+  width: 21%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 3.5vh, 36px);
+  padding: clamp(16px, 2.5vh, 28px) clamp(16px, 2vw, 28px);
+
+  @media (max-width: 860px) {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    padding: 36px 24px 48px;
+    order: 7;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    padding: 28px 20px 40px;
+  }
+}
+
+.tagline {
+  margin: 0;
+  font-family: var(--font-inter);
+  font-size: clamp(13px, 1.35vw, 19px);
+  font-weight: 700;
+  color: $white;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+
+  @media (max-width: 860px) {
+    font-size: clamp(18px, 5.5vw, 28px);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 480px) {
+    font-size: clamp(16px, 5.5vw, 24px);
+  }
+}
+
+.hi {
+  color: $blue;
+}
+
+.cta {
+  display: inline-flex;
+  width: fit-content;
+  font-family: var(--font-inter);
+  font-size: clamp(9px, 0.78vw, 15px);
+  font-weight: 300;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.725);
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    color: $blue;
+    border-color: $blue;
+  }
+
+  @media (max-width: 860px) {
+    font-size: clamp(11px, 3vw, 14px);
+    letter-spacing: 0.36em;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   MOBILE STACK — ordering handled inline above
+════════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Cards get a subtle dark bg + top border on mobile */
+  .c01, .c04 {
+    background: rgba(6, 14, 34, 0.6);
+  }
+}
+
+/* ── Tablet mid range ── */
+@media (max-width: 1024px) and (min-width: 861px) {
+  .leftContent {
+    width: 40%;
+  }
+
+  .c01 { left: 18%; }
+  .c02 { left: 34%; }
+  .c03 { left: 52%; width: 24%; }
+  .c04 { right: 1%; width: 22%; }
+
+  .right {
+    width: 22%;
+  }
+
+  .ghost {
+    left: 52%;
+    width: 22%;
+
+    span {
+      font-size: clamp(36px, 5.5vw, 80px);
+    }
+  }
+}

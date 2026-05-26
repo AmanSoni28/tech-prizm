@@ -1,0 +1,574 @@
+/* ═══════════════════════════════════════════════════════
+   FAQ SECTION — black bg · glassmorphism · scroll reveal
+   FULLY RESPONSIVE — all devices (320px → 1920px+)
+═══════════════════════════════════════════════════════ */
+
+/* ── CSS Variables for consistent spacing ── */
+:root {
+  --faq-padding-desktop: 90px 20px 120px;
+  --faq-padding-tablet: 70px 24px 100px;
+  --faq-padding-mobile: 50px 16px 70px;
+  --faq-max-width: 1000px;
+  --faq-glow-size-desktop: 600px;
+  --faq-glow-size-tablet: 450px;
+  --faq-glow-size-mobile: 280px;
+}
+
+/* ── Section ── */
+.outer {
+  position: relative;
+  width: 100%;
+  padding: var(--faq-padding-desktop);
+  overflow-x: hidden; /* prevent horizontal scroll on small devices */
+}
+
+/* ── Atmospheric blue orb — responsive positioning & sizing ── */
+.glow {
+  position: absolute;
+  top: -15%;
+  left: -10%;
+  width: var(--faq-glow-size-desktop);
+  height: var(--faq-glow-size-desktop);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  // background: radial-gradient(
+  //   circle at 40% 40%,
+  //   rgba(0, 100, 255, 0.22) 0%,
+  //   rgba(0, 50, 180, 0.1) 40%,
+  //   transparent 68%
+  // );
+  filter: blur(48px);
+}
+
+/* ── Centered column ── */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL-REVEAL
+   Section fades + slides up when .visible is toggled.
+   Children stagger via transitionDelay set inline.
+══════════════════════════════════════════════════════ */
+.badge,
+.heading,
+.item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Badge and heading get fixed delays */
+.badge {
+  transition-delay: 0s;
+}
+.heading {
+  transition-delay: 0.1s;
+}
+
+.visible {
+  .badge,
+  .heading,
+  .item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── "FAQ" pill badge ── */
+.badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 36px;
+  margin-bottom: 24px;
+  border-radius: 100px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-inter, system-ui, -apple-system, sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-transform: uppercase;
+
+  /* Bright top → fade — pill shape */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.28) 40%,
+      rgba(255, 255, 255, 0.06) 80%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* ── Heading ── */
+.heading {
+  margin: 0 0 48px;
+  font-family: var(--font-audiowide, system-ui, sans-serif);
+  font-size: clamp(28px, 6vw, 50px);
+  font-weight: 400;
+  color: #ffffff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* ── Accordion list ── */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--faq-max-width);
+}
+
+/* ── Each item ── */
+.item {
+  width: 100%;
+  margin-bottom: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   QUESTION ROW — primary glass card
+   Border: bright on top + upper halves of sides → fades
+   to transparent at bottom  (light-hit glass effect).
+   Uses ::before gradient-mask border trick.
+   Fully responsive padding & typography
+══════════════════════════════════════════════════════ */
+.questionRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 3vw, 24px);
+  width: 100%;
+  padding: clamp(16px, 2.5vw, 22px) clamp(18px, 4vw, 46px);
+  cursor: pointer;
+  outline: none;
+  border-radius: 14px;
+  border: none;
+  
+  /* Glassmorphism fill */
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  /* Depth shadow — responsive */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+
+  /* ── Gradient border: bright top + upper sides → fade ── */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.6) 10%,
+      rgba(255, 255, 255, 0.25) 30%,
+      rgba(255, 255, 255, 0.08) 55%,
+      rgba(255, 255, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Open state — blue-tinted bright border */
+  &.qOpen {
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+
+    &::before {
+      background: linear-gradient(
+        160deg,
+        rgba(140, 200, 255, 0.9) 0%,
+        rgba(100, 170, 255, 0.6) 15%,
+        rgba(80, 150, 255, 0.28) 40%,
+        rgba(59, 142, 255, 0.06) 70%,
+        rgba(59, 142, 255, 0) 100%
+      );
+    }
+  }
+}
+
+/* ── Question text — fully responsive typography ── */
+.questionText {
+  font-family: var(--font-poppins, system-ui, sans-serif);
+  font-size: clamp(16px, 4vw, 27px);
+  font-weight: 500;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+
+/* ══════════════════════════════════════════════════════
+   ICON  + / ×
+   Responsive sizing and positioning
+══════════════════════════════════════════════════════ */
+.iconWrap {
+  flex-shrink: 0;
+  // width: clamp(24px, 5vw, 34px);
+  // height: clamp(24px, 5vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // background: rgba(255, 255, 255, 0.07);
+  // border: 1px solid rgba(255, 255, 255, 0.12);
+  // border-radius: 50%;
+  transition:
+    background 0.3s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+
+  // .questionRow:hover & {
+  //   background: rgba(255, 255, 255, 0.12);
+  // }
+
+  /* Responsive SVG scaling */
+  // svg {
+  //   width: clamp(14px, 3vw, 18px);
+  //   height: clamp(14px, 3vw, 18px);
+  // }
+}
+
+/* Rotate 45° when open — turns + into × */
+.iconOpen {
+  transform: rotate(45deg);
+}
+
+/* Vertical bar of the SVG fades on open */
+.iconV {
+  transition: opacity 0.28s ease;
+
+  .iconOpen & {
+    opacity: 0.7;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   ANSWER COLLAPSE  — grid-row trick for smooth height
+   Fully responsive width & spacing
+══════════════════════════════════════════════════════ */
+.answerWrap {
+  width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+  margin-top: 10px;
+  opacity: 1;
+}
+
+.answerInner {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  padding: clamp(16px, 3vw, 24px) clamp(18px, 4vw, 28px);
+
+  /* Blue bottom glow */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(0, 140, 255, 0.25) 0%,
+      rgba(0, 140, 255, 0.12) 20%,
+      rgba(0, 140, 255, 0.05) 40%,
+      transparent 70%
+    );
+  }
+
+  /* Border gradient */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+  }
+}
+
+/* ── Answer text — fully responsive typography ── */
+.answerText {
+  margin: 0;
+  font-family: var(--font-poppins, system-ui, sans-serif);
+  font-size: clamp(13px, 3.5vw, 16px);
+  font-weight: 300;
+  color: rgb(255, 255, 255);
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   Tablet (601px - 1024px)
+   Mobile (320px - 600px)
+══════════════════════════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 1024px) and (min-width: 601px) {
+  .outer {
+    padding: var(--faq-padding-tablet);
+  }
+
+  .glow {
+    width: var(--faq-glow-size-tablet);
+    height: var(--faq-glow-size-tablet);
+    top: -12%;
+    left: -15%;
+    filter: blur(40px);
+  }
+
+  .badge {
+    padding: 10px 30px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .heading {
+    margin-bottom: 40px;
+  }
+
+  .item {
+    margin-bottom: 12px;
+  }
+
+  .answerWrap {
+    width: 97%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .outer {
+    padding: var(--faq-padding-mobile);
+  }
+
+  .glow {
+    width: var(--faq-glow-size-mobile);
+    height: var(--faq-glow-size-mobile);
+    top: -10%;
+    left: -25%;
+    filter: blur(32px);
+    background: radial-gradient(
+      circle at 40% 40%,
+      rgba(0, 100, 255, 0.18) 0%,
+      rgba(0, 50, 180, 0.08) 40%,
+      transparent 68%
+    );
+  }
+
+  .badge {
+    padding: 6px 20px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+    backdrop-filter: blur(8px);
+  }
+
+  .heading {
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  .item {
+    margin-bottom: 10px;
+  }
+
+  .questionRow {
+    border-radius: 12px;
+  }
+
+  .iconWrap {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .answerWrap {
+    width: 98%;
+  }
+
+  .answerOpen {
+    margin-top: 6px;
+  }
+
+  .answerInner {
+    border-radius: 12px;
+    padding: 14px 16px 18px;
+  }
+
+  .answerText {
+    line-height: 1.6;
+  }
+}
+
+/* Small Mobile (320px and below) */
+@media (max-width: 375px) {
+  .outer {
+    padding: 40px 12px 60px;
+  }
+
+  .badge {
+    padding: 5px 16px;
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .questionRow {
+    gap: 8px;
+  }
+
+  .answerText {
+    font-size: 12px;
+  }
+}
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+  .outer {
+    padding: 110px 20px 10px;
+  }
+
+  .container {
+    max-width: 1200px;
+  }
+
+  .list {
+    max-width: 1000px;
+  }
+
+  .glow {
+    width: 700px;
+    height: 700px;
+    top: -18%;
+    left: -8%;
+    filter: blur(60px);
+  }
+
+  .badge {
+    padding: 14px 42px;
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .heading {
+    margin-bottom: 56px;
+  }
+
+  .item {
+    margin-bottom: 18px;
+  }
+}
+
+/* Print styles — optional */
+@media print {
+  .outer {
+    padding: 20px;
+    background: white;
+  }
+
+  .glow {
+    display: none;
+  }
+
+  .questionRow {
+    background: #f5f5f5;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  .questionText {
+    color: #000;
+  }
+
+  .answerInner {
+    background: #fafafa;
+    box-shadow: none;
+    border: 1px solid #eee;
+  }
+
+  .answerText {
+    color: #333;
+  }
+
+  .badge {
+    background: #eee;
+    color: #000;
+    border: 1px solid #ccc;
+  }
+
+  .heading {
+    color: #000;
+  }
+
+  .iconWrap {
+    display: none;
+  }
+}

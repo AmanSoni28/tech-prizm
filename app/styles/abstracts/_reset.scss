@@ -1,0 +1,137 @@
+// ============================================================
+// _reset.scss — Modern CSS Reset
+// ============================================================
+
+/* Box sizing — padding & border included in width/height */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* Prevent font size inflation on mobile */
+html {
+	-moz-text-size-adjust: none;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+}
+
+/* Smooth scroll only when user hasn't set reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+	html:focus-within {
+		scroll-behavior: smooth;
+	}
+}
+
+/* Remove default margins */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+	margin: 0;
+}
+
+/* Remove list styles on semantic lists */
+ul[role="list"],
+ol[role="list"] {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Core body defaults */
+body {
+	min-height: 100vh;
+	line-height: 1.5;
+}
+
+/* Shorter line height for headings & interactive elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+label {
+	line-height: 1.1;
+}
+
+/* Balance text in headings — no awkward single-word last lines */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	text-wrap: balance;
+}
+
+/* Body text wrapping */
+p,
+li {
+	text-wrap: pretty;
+}
+
+/* Anchor default styles */
+a:not([class]) {
+	text-decoration-skip-ink: auto;
+	color: currentColor;
+}
+
+/* Images — never overflow, no bottom gap */
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+/* Inherit fonts for form elements */
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/* Textareas without rows don't collapse */
+textarea:not([rows]) {
+	min-height: 10em;
+}
+
+/* Remove default button styles */
+button {
+	cursor: pointer;
+	background: none;
+	border: none;
+	padding: 0;
+}
+
+/* Anchor scroll margin for fixed headers */
+:target {
+	scroll-margin-block: 5ex;
+}
+
+/* Remove animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

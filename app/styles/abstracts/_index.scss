@@ -1,0 +1,9 @@
+// ============================================================
+// abstracts/_index.scss — Forward all abstracts
+// ============================================================
+// Anything @forward-ed here becomes available when you write:
+//   @use "@/styles/abstracts" as ab;
+// Then use as: ab.screen-64, ab.nav, ab.hero, etc.
+// ─────────────────────────────────────────────────────────
+
+@forward "./media-queries";

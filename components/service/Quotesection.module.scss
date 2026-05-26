@@ -1,0 +1,64 @@
+.section {
+  width: 100%;
+  padding: clamp(60px, 10vh, 110px) clamp(24px, 8vw, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* ── Quote text ── */
+.quote {
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 40px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  max-width: 1000px;
+
+  /* entrance */
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+
+  .vis & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Opening " is blue, closing " inherits white */
+.mark {
+  font-style: normal;
+  font-weight: 400;
+  color: #3b8eff;
+}
+
+.mark:last-child {
+  color: #3b8eff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .section {
+    padding: clamp(48px, 8vh, 80px) clamp(20px, 6vw, 48px);
+  }
+
+  .quote {
+    font-size: clamp(17px, 4.5vw, 26px);
+  }
+}
+
+@media (max-width: 480px) {
+  .quote {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+}
